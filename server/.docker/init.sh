@@ -2,8 +2,8 @@
 
 healthcheck() {
     while ! iris session IRIS 2>/dev/null; do
-        echo "IRIS is not ready yet. Retrying in 2 seconds..."
-        sleep 2
+        echo "IRIS is not ready yet. Retrying in 3 seconds..."
+        sleep 3
     done
     echo "IRIS is up and running!"
 }
