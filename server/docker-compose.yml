@@ -1,9 +1,11 @@
 services:
   iris-server-desktop:
     container_name: iris-server-desktop
-    image: intersystems/iris-community:latest-cd
+    build:
+      context: ./.docker
+      dockerfile: Dockerfile
     volumes:
-      - ./src:/home/iris/src
+      - ./src:/home/irisowner/src
     ports:
       - 52773:52773
       - 1972:1972
