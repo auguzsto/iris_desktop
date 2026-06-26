@@ -1,6 +1,7 @@
 Class Domain.Patients Extends (%Persistent, %JSON.Adaptor, %Populate)
 {
-    Property Fullname As %String(MAXLEN = 250) [ Required ];
+
+Property Fullname As %String(MAXLEN = 250) [ Required ];
 
 ClassMethod Add(fullname As %String) As %Status
 {
@@ -24,7 +25,7 @@ ClassMethod All(Output status As %Status) As %DynamicArray
     if ($$$ISERR(status)) {
         return status
     }
-
+    
     set rows = stmt.%Execute()
     while (rows.%Next(.status)) {
         set patient = {}
